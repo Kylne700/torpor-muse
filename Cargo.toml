@@ -9,9 +9,9 @@ repository = "https://github.com/Kylne700/torpor-muse"
 publish = false
 
 [dependencies]
+libc = "0.2" # killpg on a hook timeout (engine.rs)
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-libc = "0.2"
 ureq = { version = "3", default-features = false, features = ["rustls"] }
 
 [profile.release]
