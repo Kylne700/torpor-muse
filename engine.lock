@@ -21,6 +21,9 @@ commit c58797952525a1388ee331d3d764303454464f57
 built-by-tag v2.3.1
 built-by-commit 3c1a1e0ee1c48a08c3d9a9625d516e03f700ecf7
 binaries-commit ea828b8a882d2e3341801621de43e500bc097009
+# `torpor version` prints `torpor 2.3.1`: measured on dist/linux-x64/torpor at the pinned commit
+# (a file whose sha256 equals the locked linux-x64 asset below), on 2026-10-26 at about 18:45 UTC.
+version 2.3.1
 # The tag the README compares against: between it and engine-1 only README.md (+2 lines) and
 # THIRD-PARTY-NOTICES.md (+8725 lines) differ (git diff --numstat).
 base-tag engine-0
