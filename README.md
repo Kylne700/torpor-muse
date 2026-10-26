@@ -1,10 +1,12 @@
-# Torpor for Muse Code
+# Muse Code hooks + Muse Spark check-writer for Torpor (work in progress)
 
-Undo for Muse Code: a save point at every turn, undo one turn, find the turn that broke something. Work in progress.
+The goal: Muse Code hooks driving the Torpor engine, and Muse Spark writing the checks that stop "Done" while something the user said works is broken. This is work in progress.
 
-## Engine
+## What is sent to Meta (planned)
 
-The Torpor engine is open source at https://github.com/Kylne700/torpor. This project uses it as a pinned dependency: tag `engine-1` (commit `c587979`).
+Planned, not built. The check-writer would send two things to Muse Spark through the Meta Model API (planned model id `muse-spark-1.3`). The first is the words the user typed. The second is a capped excerpt of the project, taken only from allowlisted files and redacted before it is sent. It would run in the background after a prompt in Muse Code, or when the user runs `torpor-muse suggest` by hand.
+
+The Torpor engine sends nothing to Meta. Its own README (Privacy section) says it makes no AI model calls and uploads nothing of the project. The same section says its only download is `torpor runner install`, which runs after the user confirms.
 
 ## License
 
