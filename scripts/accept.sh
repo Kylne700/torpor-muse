@@ -8,6 +8,10 @@ cargo fmt --check
 cargo clippy --all-targets --quiet -- -D warnings
 cargo test --quiet
 if [ -d mock/test ]; then node --test mock/test/*.test.mjs >/dev/null; fi
+if [ -f eval/selftest.mjs ] && ! node eval/selftest.mjs >/dev/null 2>&1; then
+  echo "accept: eval/selftest.mjs failed (run it to see the problems)" >&2
+  exit 1
+fi
 if [ -n "${LEAK_KEY_FILE:-}" ] && rg -l --hidden --no-ignore -g '!target' -g '!.git' -F -f "$LEAK_KEY_FILE" .; then
   echo "accept: KEY LEAK in the files above" >&2
   exit 1
