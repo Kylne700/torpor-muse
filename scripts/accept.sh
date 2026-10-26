@@ -7,6 +7,7 @@ export TORPOR_BIN="${TORPOR_BIN:-$PWD/.engine/torpor}" # tests that drive the en
 cargo fmt --check
 cargo clippy --all-targets --quiet -- -D warnings
 cargo test --quiet
+if [ -d mock/test ]; then node --test mock/test/*.test.mjs >/dev/null; fi
 if [ -n "${LEAK_KEY_FILE:-}" ] && rg -l --hidden --no-ignore -g '!target' -g '!.git' -F -f "$LEAK_KEY_FILE" .; then
   echo "accept: KEY LEAK in the files above" >&2
   exit 1
