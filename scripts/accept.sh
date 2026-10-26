@@ -12,6 +12,18 @@ if [ -f eval/selftest.mjs ] && ! node eval/selftest.mjs >/dev/null 2>&1; then
   echo "accept: eval/selftest.mjs failed (run it to see the problems)" >&2
   exit 1
 fi
+# Drill self-tests (builders, oracles, harness; about 20 s together). Linux only: the builders and the sandbox need GNU tools.
+if [ "$(uname -s)" = Linux ]; then
+  for t in "sh drill/workspaces/selftest.sh" "node drill/oracles/selftest.mjs" "node drill/harness/selftest.mjs"; do
+    # shellcheck disable=SC2086 # word splitting of the command is intended
+    if ! $t >/dev/null 2>&1; then
+      echo "accept: '$t' failed (run it to see the problems)" >&2
+      exit 1
+    fi
+  done
+else
+  echo "accept: SKIP drill self-tests (Linux only)"
+fi
 if [ -n "${LEAK_KEY_FILE:-}" ] && rg -l --hidden --no-ignore -g '!target' -g '!.git' -F -f "$LEAK_KEY_FILE" .; then
   echo "accept: KEY LEAK in the files above" >&2
   exit 1
