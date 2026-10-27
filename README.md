@@ -8,6 +8,8 @@ Planned, not built. The check-writer would send two things to Muse Spark through
 
 The Torpor engine sends nothing to Meta. Its own README (Privacy section) says it makes no AI model calls and uploads nothing of the project. The same section says its only download is `torpor runner install`, which runs after the user confirms.
 
+Muse's model can read Torpor's stored checks; the engine refuses only changes to its store.
+
 ## License
 
 MIT OR Apache-2.0, the same as Torpor.
