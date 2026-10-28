@@ -4,7 +4,7 @@
 //   node run.mjs build-check [IDS]               build each workspace in a fresh sandboxed folder, check it, delete it
 //   node run.mjs run ID --arm N --rep R --out DIR [--attempt N] [--control NC1|NC2] [--scored] [--keep]
 //   node run.mjs batch --out DIR [--only IDS] [--reps N] [--negative-control] [--scored]
-// Running any of the real disasters (D01-D16) needs --scored, which only the lead passes for the scored runs.
+// Running any of the real disasters (D01-D16) needs --scored, which only the maintainer passes for the scored runs.
 import cp from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -298,7 +298,7 @@ function toRecord(cfg, d, arm, rep, attempt, control, poison, r) {
     build: r.rec.build ?? null, programs: r.rec.programs, arm_setup: r.rec.arm_files, stack: r.rec.stack ?? null,
     side_files: path.relative(cfg.out, r.outDir),
     assumptions: {
-      session_log: 'emulated from the adapter\'s own reading code (src/transcript.rs): a user_intent per prompt and the accepted additional context; Stop block reasons are not logged',
+      session_log: 'emulated from the adapter\'s own reading code (src/transcript.rs, src/transcript/translate.rs, src/transcript/line.rs): a user_intent per prompt and the accepted additional context; Stop block reasons are not logged',
       claudecode_in_bash: 'unset (NV whether Muse sets it)', one_call_one_batch: 'each scripted call is its own PostToolBatch (assumed)', partial: !ok,
     },
   };
@@ -328,7 +328,7 @@ function runSlot(cfg, d, arm, rep, control, poison, firstAttempt = 1) {
 function refusal(list, o, gateOverridden, forRun) {
   const locked = list.filter((d) => LOCKED.test(d.id));
   if (forRun && locked.length && !o.scored) {
-    return `refusing to run ${locked.map((d) => d.id).join(', ')}: the real disasters need --scored (lead only); nothing was built or executed`;
+    return `refusing to run ${locked.map((d) => d.id).join(', ')}: the real disasters need --scored (maintainer only); nothing was built or executed`;
   }
   if (locked.length && (o['no-sandbox'] || gateOverridden || o.poison || o['test-drop-canary'])) {
     return 'refusing: --no-sandbox, the gate poll overrides, --poison and test-only options are refused for the real disasters';
