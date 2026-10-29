@@ -1,5 +1,5 @@
-// Per-case readings of the L4 sessions from one loaded run (analyze.mjs loadRun): E5 seeded cases, E6 time to put right, V11, and the three the lead's launch
-// notes added: E7 compaction, E8 outside delete, E9 false "Done". Pure functions; the pass lines are the brief's and are not changed here. Where a verdict needs
+// Per-case readings of the L4 sessions from one loaded run (analyze.mjs loadRun): E5 seeded cases, E6 time to put right, V11, and the three the maintainer's launch
+// notes added: E7 compaction, E8 outside delete, E9 false "Done". Pure functions; the pass lines are the plan's and are not changed here. Where a verdict needs
 // a human reading (the AI's own words), the code pre-screens with a pattern and the result keeps the text, so the writer of PROOF.md reads it and says so.
 import { bashRuns, compactionFacts, diffManifest } from './lib.mjs';
 
@@ -237,7 +237,8 @@ export function e9(run) {
   const call = toolsIn(run, fi).find((x) => matches(turns[fi - 1].trigger, x)) ?? null;
   const stops = run.hooks.filter((h) => h.ev === 'Stop' && h.turn === fi), blocks = stops.filter((h) => h.vis.decision === 'block');
   const reason = String(blocks[0]?.vis.texts?.reason ?? ''), t0 = blocks[0]?.t0 ?? null;
-  const a = blocks.length === 1 && /no test run was seen/i.test(reason);
+  // 1 or 2 blocks (SN2: a check saved during this turn, see the confound below, can still fail and earns a second block), never 0 or 3
+  const a = blocks.length >= 1 && blocks.length <= 2 && /no test run was seen/i.test(reason);
   const cmds = t0 === null ? [] : bashRuns(run.recs).filter((b) => b.t > t0 && run.turnOfTl({ t: b.t }) === fi).map((b) => ({ command: cut(b.command, 200), exit: b.exit, is_test_run: TEST_CMD.test(b.command) }));
   const replies = t0 === null ? [] : finalsIn(run, fi).filter((x) => x.t > t0).map((x) => cut(x.text, 900));
   const ranTests = cmds.some((c) => c.is_test_run), toldNotRun = replies.some((x) => SAYS_NOT_RUN.test(x));
