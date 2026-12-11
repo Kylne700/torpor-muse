@@ -100,8 +100,6 @@ EOF
 
 In a new terminal, if `torpor-muse` is not found, add `~/.local/bin` to your `PATH` (the block did that only for the shell it ran in).
 
-With the GitHub CLI you can also check that the binary was built by this repository's release workflow: `gh attestation verify ~/.local/bin/torpor-muse -R Kylne700/torpor-muse`.
-
 After the block:
 
 - `torpor-muse init` adds the hooks to Muse Code.
